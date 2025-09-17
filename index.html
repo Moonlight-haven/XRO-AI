@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XRO AI | Advanced Collaboration Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/three-d.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="landing-page">
+    <div id="three-d-background"></div>
+    
+    <header class="landing-header">
+        <div class="logo">
+            <img src="assets/logo.png" alt="XRO AI Logo">
+            <span>XRO AI</span>
+        </div>
+        <nav class="landing-nav">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#about">About</a>
+        </nav>
+        <button class="cta-button" onclick="location.href='login.html'">Get Started</button>
+    </header>
+
+    <main class="landing-main">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>AI-Powered Collaboration for the Future</h1>
+                <p>Experience the next generation of teamwork with XRO AI's advanced collaboration platform</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="location.href='login.html'">Start Free Trial</button>
+                    <button class="secondary-btn" onclick="location.href='#demo'">Watch Demo</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Assistant</h3>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Project Management</h3>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-users"></i>
+                    <h3>Team Collaboration</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <h2>Powerful Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>AI-Powered Chat</h3>
+                    <p>Intelligent conversations with context-aware AI assistant</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Voice Notes</h3>
+                    <p>Send voice messages with automatic transcription</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>File Sharing</h3>
+                    <p>Share images, documents, and other files seamlessly</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>Project Collaboration</h3>
+                    <p>Work together on projects with real-time collaboration</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>XRO AI</h4>
+                <p>Advanced AI collaboration platform for teams</p>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <a href="#" class="footer-link"><i class="fab fa-telegram"></i> Join our Telegram</a>
+                <a href="#" class="footer-link"><i class="fas fa-envelope"></i> Contact Developers</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">API</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 XRO AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-d.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

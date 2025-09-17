@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>XRO – Settings</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="settings-wrapper">
+  <header class="settings-header">
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Chat</a>
+    <h1><i class="fas fa-cog"></i> Settings</h1>
+  </header>
+
+  <section class="settings-section">
+    <h2>Appearance</h2>
+    <div class="setting-row">
+      <label for="themeSelect">Theme</label>
+      <select id="themeSelect">
+        <option value="auto">Auto (system)</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>Data</h2>
+    <div class="setting-row">
+      <span>Clear chat history</span>
+      <button id="clearHistoryBtn" class="danger-btn">Clear</button>
+    </div>
+    <div class="setting-row">
+      <span>Export history</span>
+      <button id="exportBtn" class="secondary-btn">Download JSON</button>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>About</h2>
+    <p>XRO Chat v1.0 – MIT License</p>
+  </section>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

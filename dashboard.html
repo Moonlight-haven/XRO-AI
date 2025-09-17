@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - XRO AI</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/three-d.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="XRO AI Logo">
+                    <span>XRO AI</span>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <i class="fas fa-plus"></i>
+                    New chat
+                </button>
+            </div>
+            
+            <div class="chat-history">
+                <div class="search-chats">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search chats...">
+                </div>
+                
+                <div class="history-list">
+                    <!-- Chat history items will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-account">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                </div>
+                
+                <nav class="side-menu">
+                    <a href="#" class="menu-item" id="add-project-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Project</span>
+                    </a>
+                    <a href="#" class="menu-item" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="menu-item" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </a>
+                    <a href="#" class="menu-item logout" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Log out</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>XRO AI</h1>
+                <div class="header-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="messages-container">
+                <div class="welcome-message">
+                    <div class="welcome-content">
+                        <h2>Hello, I'm XRO AI</h2>
+                        <p>How can I assist you today?</p>
+                        <div class="suggestions">
+                            <div class="suggestion">Suggest fun activities</div>
+                            <div class="suggestion">Write a poem</div>
+                            <div class="suggestion">Plan a trip</div>
+                            <div class="suggestion">Explain quantum computing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-actions">
+                    <button class="action-btn" id="voice-input-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="action-btn" id="file-upload-btn">
+                        <i class="fas fa-paperclip"></i>
+                        <input type="file" id="file-input" hidden accept="image/*,.pdf,.doc,.docx">
+                    </button>
+                </div>
+                
+                <div class="text-input-wrapper">
+                    <textarea id="message-input" placeholder="Message XRO AI..."></textarea>
+                    <button id="send-message-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" placeholder="Enter project name">
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" placeholder="Describe your project"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="collaborators">Add Collaborators (by email)</label>
+                    <div class="collaborator-input">
+                        <input type="email" id="collaborator-email" placeholder="Enter collaborator's email">
+                        <button id="add-collaborator-btn">Add</button>
+                    </div>
+                    <div id="collaborators-list" class="collaborators-list"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-project-btn">Cancel</button>
+                <button class="btn-primary" id="create-project-btn">Create Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Account</h3>
+                    <div class="settings-item">
+                        <label>Email</label>
+                        <div class="settings-value">johndoe@example.com</div>
+                        <button class="settings-action">Change</button>
+                    </div>
+                    <div class="settings-item">
+                        <label>Password</label>
+                        <div class="settings-value">••••••••</div>
+                        <button class="settings-action">Change</button>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Preferences</h3>
+                    <div class="settings-item">
+                        <label>Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">System Default</option>
+                        </select>
+                    </div>
+                    <div class="settings-item">
+                        <label>Language</label>
+                        <select id="language-select">
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Notifications</h3>
+                    <div class="settings-item toggle-item">
+                        <label>Email Notifications</label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item toggle-item">
+                        <label>Push Notifications</label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="save-settings-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Background Element -->
+    <div id="three-d-background"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/voice-recognition.js"></script>
+    <script src="js/three-d.js"></script>
+    <script src="js/collaboration.js"></script>
+</body>
+</html>
